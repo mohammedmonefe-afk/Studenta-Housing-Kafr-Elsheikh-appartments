@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قائمة شقق الطلاب - كفر الشيخ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c2320;
+    --paper:#f6f2e9;
+    --teal:#1f4b43;
+    --teal-deep:#123430;
+    --sand:#c9a876;
+    --coral:#e0673f;
+    --green:#4f8c5b;
+    --amber:#c98a2c;
+    --line:#d9d0bd;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Tajawal', sans-serif;
+    min-height:100vh;
+    padding-bottom:60px;
+  }
+  header{
+    background:var(--teal-deep);
+    color:var(--paper);
+    padding:28px 20px 60px;
+    position:relative;
+    overflow:hidden;
+  }
+  header::after{
+    content:"";
+    position:absolute;
+    bottom:-20px; left:0; right:0;
+    height:40px;
+    background:var(--paper);
+    border-radius:50% 50% 0 0 / 100% 100% 0 0;
+  }
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:2px;
+    color:var(--sand);
+    font-weight:700;
+    margin-bottom:6px;
+  }
+  h1{
+    font-family:'Cairo', sans-serif;
+    font-size:26px;
+    font-weight:800;
+    margin-bottom:4px;
+  }
+  .subtitle{
+    font-size:14px;
+    color:#cfe0da;
+    max-width:340px;
+    line-height:1.6;
+  }
+  main{
+    max-width:520px;
+    margin:-30px auto 0;
+    padding:0 16px;
+    position:relative;
+    z-index:2;
+  }
+  .card{
+    background:#fff;
+    border-radius:16px;
+    box-shadow:0 6px 20px rgba(18,52,48,0.08);
+    padding:18px;
+    margin-bottom:16px;
+    border:1px solid var(--line);
+  }
+  .card h2{
+    font-family:'Cairo', sans-serif;
+    font-size:16px;
+    font-weight:800;
+    color:var(--teal-deep);
+    margin-bottom:14px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  label{
+    display:block;
+    font-size:13px;
+    font-weight:500;
+    color:#555;
+    margin:10px 0 4px;
+  }
+  input, select{
+    width:100%;
+    padding:11px 12px;
+    border:1.5px solid var(--line);
+    border-radius:10px;
+    font-family:'Tajawal', sans-serif;
+    font-size:14px;
+    background:#fdfbf6;
+    color:var(--ink);
+    outline:none;
+    transition:border-color .15s;
+  }
+  input:focus, select:focus{ border-color:var(--teal); }
+  .row2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  button.submit{
+    margin-top:16px;
+    width:100%;
+    background:var(--teal);
+    color:#fff;
+    border:none;
+    padding:13px;
+    border-radius:10px;
+    font-family:'Tajawal', sans-serif;
+    font-weight:700;
+    font-size:15px;
+    cursor:pointer;
+    transition:background .15s;
+  }
+  button.submit:hover{ background:var(--teal-deep); }
+
+  .filters{
+    display:flex;
+    gap:8px;
+    margin-bottom:14px;
+    overflow-x:auto;
+    padding-bottom:2px;
+  }
+  .chip{
+    flex:none;
+    padding:8px 14px;
+    border-radius:999px;
+    border:1.5px solid var(--line);
+    background:#fff;
+    font-size:13px;
+    font-weight:500;
+    cursor:pointer;
+    white-space:nowrap;
+    color:#555;
+  }
+  .chip.active{
+    background:var(--teal-deep);
+    color:#fff;
+    border-color:var(--teal-deep);
+  }
+
+  .apt{
+    background:#fff;
+    border-radius:14px;
+    border:1px solid var(--line);
+    padding:14px 16px;
+    margin-bottom:12px;
+    position:relative;
+    padding-right:20px;
+  }
+  .apt::before{
+    content:"";
+    position:absolute;
+    right:0; top:16px; bottom:16px;
+    width:5px;
+    border-radius:4px;
+  }
+  .apt.free::before{ background:var(--green); }
+  .apt.soon::before{ background:var(--amber); }
+  .apt.taken::before{ background:#b5b5b5; }
+
+  .apt-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:8px;
+  }
+  .apt-title{ font-weight:700; font-size:15.5px; color:var(--teal-deep); }
+  .apt-loc{ font-size:12.5px; color:#888; margin-top:2px; }
+  .badge{
+    font-size:11px;
+    font-weight:700;
+    padding:4px 9px;
+    border-radius:999px;
+    white-space:nowrap;
+  }
+  .badge.free{ background:#e6f2e7; color:var(--green); }
+  .badge.soon{ background:#faf0dc; color:var(--amber); }
+  .badge.taken{ background:#eee; color:#888; }
+
+  .apt-meta{
+    display:flex;
+    gap:14px;
+    margin-top:10px;
+    font-size:13px;
+    color:#555;
+  }
+  .apt-meta span{ display:flex; align-items:center; gap:4px; }
+  .apt-actions{
+    display:flex;
+    gap:8px;
+    margin-top:12px;
+  }
+  .apt-actions select{
+    flex:1;
+    padding:8px 10px;
+    font-size:12.5px;
+  }
+  .apt-actions button{
+    padding:8px 12px;
+    border-radius:8px;
+    border:none;
+    background:var(--coral);
+    color:#fff;
+    font-family:'Tajawal', sans-serif;
+    font-size:12.5px;
+    font-weight:700;
+    cursor:pointer;
+  }
+  .empty{
+    text-align:center;
+    padding:40px 20px;
+    color:#999;
+    font-size:14px;
+  }
+  .toast{
+    position:fixed;
+    bottom:20px; left:50%;
+    transform:translateX(-50%);
+    background:var(--teal-deep);
+    color:#fff;
+    padding:11px 20px;
+    border-radius:10px;
+    font-size:13px;
+    font-weight:500;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .25s, transform .25s;
+    z-index:99;
+  }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(-6px); }
+  .note{
+    font-size:12px;
+    color:#999;
+    text-align:center;
+    margin-top:6px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">تبادل سكن الطلاب</div>
+  <h1>قائمة شقق كفر الشيخ</h1>
+  <div class="subtitle">لما تسافر سلّم شقتك لطالب محتاجها. سجّل شقتك أو دوّر على وحدة فاضية.</div>
+</header>
+
+<main>
+
+  <div class="card">
+    <h2>➕ إضافة شقة</h2>
+    <label>اسم صاحب الشقة</label>
+    <input id="ownerName" placeholder="مثال: أحمد محمد">
+    <label>رقم التواصل</label>
+    <input id="ownerPhone" placeholder="01xxxxxxxxx">
+    <div class="row2">
+      <div>
+        <label>المنطقة / الموقع</label>
+        <input id="loc" placeholder="مثال: قرب كلية الطب">
+      </div>
+      <div>
+        <label>السعر الشهري (ج.م)</label>
+        <input id="price" type="number" placeholder="1500">
+      </div>
+    </div>
+    <div class="row2">
+      <div>
+        <label>عدد الغرف</label>
+        <input id="rooms" type="number" placeholder="2">
+      </div>
+      <div>
+        <label>الحالة</label>
+        <select id="status">
+          <option value="free">فاضية الآن</option>
+          <option value="soon">هتفضى قريب</option>
+          <option value="taken">مشغولة</option>
+        </select>
+      </div>
+    </div>
+    <label>تاريخ التوفر (لو هتفضى قريب)</label>
+    <input id="availDate" type="date">
+    <button class="submit" onclick="addApt()">إضافة الشقة للقائمة</button>
+  </div>
+
+  <div class="card">
+    <h2>🏠 الشقق المتاحة</h2>
+    <div class="filters">
+      <div class="chip active" data-f="all" onclick="setFilter('all')">الكل</div>
+      <div class="chip" data-f="free" onclick="setFilter('free')">فاضية</div>
+      <div class="chip" data-f="soon" onclick="setFilter('soon')">هتفضى قريب</div>
+      <div class="chip" data-f="taken" onclick="setFilter('taken')">مشغولة</div>
+    </div>
+    <div id="list"></div>
+  </div>
+
+  <div class="note">البيانات مشتركة بين كل من يفتح الرابط ده</div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let apartments = [];
+let filter = 'all';
+const statusLabel = { free:'فاضية', soon:'هتفضى قريب', taken:'مشغولة' };
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2000);
+}
+
+async function loadData(){
+  try{
+    const res = await window.storage.get('apartments-list', true);
+    apartments = res ? JSON.parse(res.value) : [];
+  }catch(e){
+    apartments = [];
+  }
+  render();
+}
+
+async function saveData(){
+  try{
+    await window.storage.set('apartments-list', JSON.stringify(apartments), true);
+  }catch(e){
+    console.error('storage error', e);
+  }
+}
+
+function addApt(){
+  const owner = document.getElementById('ownerName').value.trim();
+  const phone = document.getElementById('ownerPhone').value.trim();
+  const loc = document.getElementById('loc').value.trim();
+  const price = document.getElementById('price').value;
+  const rooms = document.getElementById('rooms').value;
+  const status = document.getElementById('status').value;
+  const availDate = document.getElementById('availDate').value;
+
+  if(!owner || !loc || !price){
+    toast('من فضلك املأ الاسم والموقع والسعر');
+    return;
+  }
+
+  apartments.unshift({
+    id: Date.now(),
+    owner, phone, loc, price, rooms, status, availDate
+  });
+
+  ['ownerName','ownerPhone','loc','price','rooms','availDate'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('status').value='free';
+
+  saveData();
+  render();
+  toast('تمت إضافة الشقة ✓');
+}
+
+function updateStatus(id, newStatus){
+  const apt = apartments.find(a=>a.id===id);
+  if(apt){ apt.status = newStatus; saveData(); render(); toast('تم تحديث الحالة'); }
+}
+
+function removeApt(id){
+  apartments = apartments.filter(a=>a.id!==id);
+  saveData();
+  render();
+  toast('تم الحذف');
+}
+
+function setFilter(f){
+  filter = f;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active', c.dataset.f===f));
+  render();
+}
+
+function render(){
+  const list = document.getElementById('list');
+  const filtered = filter==='all' ? apartments : apartments.filter(a=>a.status===filter);
+
+  if(filtered.length===0){
+    list.innerHTML = '<div class="empty">لا توجد شقق حالياً — أضف أول شقة من الأعلى</div>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(a=>`
+    <div class="apt ${a.status}">
+      <div class="apt-top">
+        <div>
+          <div class="apt-title">${a.owner}</div>
+          <div class="apt-loc">📍 ${a.loc}</div>
+        </div>
+        <div class="badge ${a.status}">${statusLabel[a.status]}</div>
+      </div>
+      <div class="apt-meta">
+        <span>💰 ${a.price} ج.م/شهر</span>
+        ${a.rooms ? `<span>🛏️ ${a.rooms} غرف</span>` : ''}
+        ${a.phone ? `<span>📞 ${a.phone}</span>` : ''}
+      </div>
+      ${a.availDate ? `<div class="apt-meta"><span>📅 متاحة من ${a.availDate}</span></div>` : ''}
+      <div class="apt-actions">
+        <select onchange="updateStatus(${a.id}, this.value)">
+          <option value="free" ${a.status==='free'?'selected':''}>فاضية</option>
+          <option value="soon" ${a.status==='soon'?'selected':''}>هتفضى قريب</option>
+          <option value="taken" ${a.status==='taken'?'selected':''}>مشغولة</option>
+        </select>
+        <button onclick="removeApt(${a.id})">حذف</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+loadData();
+</script>
+
+</body>
+</html>
